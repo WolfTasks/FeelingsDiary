@@ -66,11 +66,11 @@ class ReminderReceiverTest {
             alarms.singleOrNull()?.let { targetOf(it) } ==
                 ReminderPlanner.next(reminders, ZonedDateTime.now(), 0L)?.toInstant()?.toEpochMilli()
         }
-        alarms.forEach { alarmManager.cancel(it.operation!!) }
+        alarms.forEach { alarmManager.cancel(it.pendingIntent!!) }
         assertTrue(alarms.isEmpty())
     }
 
-    private fun targetOf(alarm: ShadowAlarmManager.ScheduledAlarm) = ReminderReceiver.targetOf(shadowOf(alarm.operation).savedIntent)
+    private fun targetOf(alarm: ShadowAlarmManager.ScheduledAlarm) = ReminderReceiver.targetOf(shadowOf(alarm.pendingIntent).savedIntent)
 
     @Test
     fun targetIsReadFromTheIntent() {
@@ -113,7 +113,7 @@ class ReminderReceiverTest {
         ).forEach { action ->
             app.sendBroadcast(Intent(action).setPackage(app.packageName))
             awaitUntil { alarms.size == 1 }
-            alarms.forEach { alarmManager.cancel(it.operation!!) }
+            alarms.forEach { alarmManager.cancel(it.pendingIntent!!) }
         }
         assertTrue(nm.allNotifications.isEmpty())
     }

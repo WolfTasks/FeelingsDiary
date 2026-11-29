@@ -80,13 +80,13 @@ class ReminderSchedulerTest {
 
     /** The reminder slot the registered alarm stands for (its trigger may be an earlier stage). */
     private fun alarmTarget(): Long =
-        shadowOf(alarms.single().operation)
+        shadowOf(alarms.single().pendingIntent)
             .savedIntent
             .getLongExtra(ReminderScheduler.EXTRA_TARGET_EPOCH_MILLIS, -1)
 
     /** Whether the registered alarm stands for the wake-up reminder; a missing extra fails the test. */
     private fun alarmIsWake(): Boolean {
-        val intent = shadowOf(alarms.single().operation).savedIntent
+        val intent = shadowOf(alarms.single().pendingIntent).savedIntent
         assertTrue(intent.hasExtra(ReminderScheduler.EXTRA_WAKE))
         return intent.getBooleanExtra(ReminderScheduler.EXTRA_WAKE, false)
     }

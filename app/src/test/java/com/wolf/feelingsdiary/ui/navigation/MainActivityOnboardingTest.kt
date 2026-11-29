@@ -1,9 +1,12 @@
 package com.wolf.feelingsdiary.ui.navigation
 
 import android.Manifest
+import android.app.Activity
 import android.app.Application
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
+import androidx.activity.result.contract.ActivityResultContracts.RequestMultiplePermissions
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
@@ -92,7 +95,12 @@ class MainActivityOnboardingTest {
         assertEquals(listOf(Manifest.permission.POST_NOTIFICATIONS), request.requestedPermissions.toList())
         // Still the onboarding while the dialog is open.
         assertTrue(shows(ctx.getString(R.string.onboarding_title)))
-        activity.onRequestPermissionsResult(request.requestCode, request.requestedPermissions, intArrayOf(PackageManager.PERMISSION_DENIED))
+        // Deliver the denial the way the system does: through the Activity Result API's registry.
+        val denial =
+            Intent()
+                .putExtra(RequestMultiplePermissions.EXTRA_PERMISSIONS, request.requestedPermissions)
+                .putExtra(RequestMultiplePermissions.EXTRA_PERMISSION_GRANT_RESULTS, intArrayOf(PackageManager.PERMISSION_DENIED))
+        activity.activityResultRegistry.dispatchResult(request.requestCode, Activity.RESULT_OK, denial)
         rule.waitUntil(TIMEOUT_MS) { shows(ctx.getString(R.string.history_empty)) }
         assertTrue(runBlocking { settings.settings.first() }.onboardingDone)
     }
