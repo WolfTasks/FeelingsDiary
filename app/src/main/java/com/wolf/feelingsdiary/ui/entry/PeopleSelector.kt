@@ -24,6 +24,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -74,7 +75,7 @@ fun PeopleSelector(
         fun RowScope.number(n: Int) =
             PeopleButton(
                 n.toString(),
-                stringResource(R.string.entry_people_count_cd, n),
+                pluralStringResource(R.plurals.entry_people_count_cd, n, n),
                 people == n,
                 Modifier.weight(1f),
             ) { onPeople(n) }

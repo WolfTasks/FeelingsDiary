@@ -95,7 +95,7 @@ class PeopleSelectorTest {
 
     private companion object {
         val BUTTON_DESCRIPTIONS =
-            listOf("Alone, no other people") + (1..5).map { "$it other people" } + "6+ opens a number field"
+            listOf("Alone, no other people", "1 other person") + (2..5).map { "$it other people" } + "6+ opens a number field"
 
         const val LARGE_FONT_SCALE = 1.3f
     }

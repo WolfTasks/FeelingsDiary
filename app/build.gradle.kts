@@ -27,6 +27,13 @@ android {
         }
     }
 
+    // The export picks its language at runtime (DiaryExporter), so every bundle install needs all languages.
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
