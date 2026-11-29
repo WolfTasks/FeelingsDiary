@@ -39,8 +39,10 @@
     <string name="entry_people_more">6+</string>
     <string name="entry_people_more_hint">6+ öffnet ein Zahlenfeld</string>
     <string name="entry_people_alone_cd">Allein, keine anderen Personen</string>
-    <string name="entry_people_count_cd">%1$d andere Personen</string>
-    <string name="entry_people_selected_cd">%1$s, ausgewählt</string>
+    <plurals name="entry_people_count_cd">
+        <item quantity="one">%d andere Person</item>
+        <item quantity="other">%d andere Personen</item>
+    </plurals>
     <string name="entry_save">Speichern</string>
     <string name="chip_cd_unselected">%1$s</string>
     <string name="chip_cd_selected">%1$s, ausgewählt</string>
@@ -172,5 +174,8 @@
     <string name="export_cancel">Abbrechen</string>
     <string name="export_chooser">Export teilen</string>
     <string name="export_failed">Export fehlgeschlagen</string>
-    <string name="export_legend_more">+%1$d weitere</string>
+    <plurals name="export_legend_more">
+        <item quantity="one">+%d weiteres</item>
+        <item quantity="other">+%d weitere</item>
+    </plurals>
 </resources>

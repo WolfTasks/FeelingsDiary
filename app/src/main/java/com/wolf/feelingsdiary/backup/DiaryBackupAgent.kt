@@ -1,5 +1,6 @@
 package com.wolf.feelingsdiary.backup
 
+import android.annotation.SuppressLint
 import android.app.backup.BackupAgent
 import android.app.backup.BackupDataInput
 import android.app.backup.BackupDataOutput
@@ -67,7 +68,11 @@ open class DiaryBackupAgent : BackupAgent() {
 /**
  * Cloud backup only when end-to-end encrypted; moving to a new phone (device-to-device) stays
  * allowed. Below API 28 no flags are available, so nothing is passed on (fail closed).
+ *
+ * InlinedApi: the two flags are compile-time constants copied into the APK, so reading them is safe on
+ * API 26/27; lint cannot see that [sdkInt] is Build.VERSION.SDK_INT, whose check guards their use.
  */
+@SuppressLint("InlinedApi")
 internal fun mayLeaveDevice(
     enabled: Boolean,
     sdkInt: Int,

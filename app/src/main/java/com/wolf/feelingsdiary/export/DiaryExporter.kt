@@ -101,7 +101,7 @@ class DiaryExporter
                             valenceTexts = VALENCE_TEXTS.map(res::getString),
                             legend = FeelingSuggester.baseListOrder(used, labeler::label).map { labeler.label(it) to Color(it.colorArgb) },
                             peopleLabel = res.getString(R.string.history_people_axis),
-                            moreLabel = { n -> res.getString(R.string.export_legend_more, n) },
+                            moreLabel = { n -> res.resources.getQuantityString(R.plurals.export_legend_more, n, n) },
                         )
                     val bitmap = GraphImageRenderer.render(context, image)
                     files +=

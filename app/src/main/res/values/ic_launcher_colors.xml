@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher icon colours, matching the app theme (background / primary in ui/theme/Color.kt). -->
+<resources>
+    <color name="ic_launcher_background">#FF0D1830</color>
+    <color name="ic_launcher_heart">#FFC8D8E8</color>
+</resources>
