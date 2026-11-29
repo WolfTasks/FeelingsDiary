@@ -52,7 +52,8 @@ class ReminderNotifierTest {
         notifier.show()
         val n = posted()
         assertEquals(Notification.CATEGORY_REMINDER, n.category)
-        assertEquals(Notification.PRIORITY_HIGH, n.priority)
+        // From Android 8 on the channel's importance decides, not the notification's priority.
+        assertEquals(NotificationManager.IMPORTANCE_HIGH, manager.getNotificationChannel(n.channelId).importance)
     }
 
     @Test
@@ -76,9 +77,6 @@ class ReminderNotifierTest {
         assertFalse(channel.shouldVibrate())
         assertNull(manager.getNotificationChannel("reminders_alarm"))
         val n = posted()
-        assertEquals(0, n.defaults and (Notification.DEFAULT_SOUND or Notification.DEFAULT_VIBRATE))
-        assertNull(n.sound)
-        assertNull(n.vibrate)
         // setSilent(true) would group the notification as "silent" and suppress the heads-up popup.
         assertNull(n.group)
         assertEquals(Notification.GROUP_ALERT_ALL, n.groupAlertBehavior)

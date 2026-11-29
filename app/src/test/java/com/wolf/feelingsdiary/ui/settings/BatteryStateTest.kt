@@ -2,8 +2,9 @@ package com.wolf.feelingsdiary.ui.settings
 
 import android.app.Activity
 import android.app.Application
+import android.content.ComponentName
 import android.content.Intent
-import android.content.pm.ResolveInfo
+import android.content.IntentFilter
 import androidx.activity.compose.LocalActivity
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -80,7 +81,14 @@ class BatteryStateTest {
         // Only the fallback resolves; starting anything else throws ActivityNotFoundException.
         shadowOf(ApplicationProvider.getApplicationContext<Application>()).checkActivities(true)
         val fallback = FakeBattery(false).fallbackSettingsIntent()
-        shadowOf(activity!!.packageManager).addResolveInfoForIntent(fallback, ResolveInfo())
+        val settingsPage = ComponentName("test.settings", "test.settings.BatteryPage")
+        shadowOf(activity!!.packageManager).apply {
+            addActivityIfNotPresent(settingsPage)
+            addIntentFilterForActivity(
+                settingsPage,
+                IntentFilter(fallback.action).apply { addCategory(Intent.CATEGORY_DEFAULT) },
+            )
+        }
         rule.runOnIdle { state!!.openSettings() }
         assertEquals(fallback.action, shadowOf(activity!!).nextStartedActivity.action)
     }
