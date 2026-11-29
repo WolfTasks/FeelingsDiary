@@ -181,7 +181,7 @@ class HomeViewModel
                 }
 
                 Aggregation.NONE -> {
-                    Unit
+                    // Single entries: a point is no bucket, so there is nothing to open.
                 }
             }
         }
